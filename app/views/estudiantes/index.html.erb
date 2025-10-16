@@ -1,0 +1,33 @@
+<div class="container">
+  <h1>Listado de Estudiantes</h1>
+
+  <%= link_to 'Nuevo Estudiante', new_estudiante_path, class: "button" %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Nombres</th>
+        <th>Apellidos</th>
+        <th>Carrera</th>
+        <th>Carnet</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @estudiantes.each do |estudiante| %>
+        <tr>
+          <td><%= estudiante.nombres %></td>
+          <td><%= estudiante.apellidos %></td>
+          <td><%= estudiante.carrera %></td>
+          <td><%= estudiante.carnet %></td>
+         <td>
+          <%= link_to 'Mostrar', estudiante, class: "button" %>
+          <%= link_to 'Editar', edit_estudiante_path(estudiante), class: "button" %>
+          <%= button_to 'Eliminar', estudiante_path(estudiante), method: :delete, data: { turbo_confirm: '¿Estás segura que deseas eliminar este estudiante?' }, class: "delete-button" %>
+
+        </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
