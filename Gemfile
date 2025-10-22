@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Rails core
-gem "rails", "~> 8.0.3"
+gem "rails", "~> 8.1.0"
 
 # Asset pipeline
 gem "propshaft"
